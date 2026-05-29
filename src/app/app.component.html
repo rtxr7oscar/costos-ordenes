@@ -1,0 +1,9 @@
+<div class="app-wrapper">
+  <app-nav [seccionActiva]="seccionActiva" (navegarA)="navegarA($event)"></app-nav>
+  <main class="main-content">
+    <app-requisicion-materiales *ngIf="seccionActiva === 'requisicion'"></app-requisicion-materiales>
+    <app-tarjeta-tiempo *ngIf="seccionActiva === 'tiempo'"></app-tarjeta-tiempo>
+    <app-tasa-gif *ngIf="seccionActiva === 'gif'"></app-tasa-gif>
+    <app-hoja-costos *ngIf="seccionActiva === 'hoja'"></app-hoja-costos>
+  </main>
+</div>

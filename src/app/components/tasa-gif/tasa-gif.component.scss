@@ -1,0 +1,41 @@
+@import '../../../styles-shared';
+
+.gif-formula {
+  .formula-grid {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+  }
+  .formula-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .large-input { font-size: 1.2rem; padding: 0.6rem 1rem; width: 160px; }
+    .input-money.large { font-size: 1.2rem; input { width: 140px; font-size: 1.2rem; } }
+  }
+  .formula-div, .formula-eq {
+    font-size: 2rem;
+    color: var(--accent);
+    font-family: var(--font-head);
+    font-weight: 800;
+  }
+  .formula-result {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .result-value {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: var(--font-head);
+      background: rgba(0,229,160,0.08);
+      border: 1px solid rgba(0,229,160,0.3);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+    }
+  }
+}

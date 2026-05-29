@@ -1,0 +1,54 @@
+@import '../../../styles-shared';
+
+.empresa-card .empresa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  .empresa-field {
+    display: flex; flex-direction: column; gap: 0.2rem;
+    span { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    strong { font-size: 0.9rem; color: var(--text); }
+  }
+}
+
+.gif-detalle {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  .gif-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    .val { font-family: var(--font-mono); font-weight: 600; }
+    &.total {
+      background: var(--surface2); border-radius: 4px;
+      font-weight: 700; padding: 0.75rem 1rem;
+      .accent { color: var(--warn); }
+    }
+  }
+}
+
+.barra-costos {
+  display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 0.5rem;
+  .barra-md  { background: var(--accent); transition: width 0.5s ease; }
+  .barra-mod { background: var(--accent2); transition: width 0.5s ease; }
+  .barra-gif { background: var(--warn); transition: width 0.5s ease; }
+}
+.leyenda {
+  display: flex; gap: 1.5rem; font-size: 0.7rem; margin-bottom: 1.5rem;
+  .leg-md  { color: var(--accent); }
+  .leg-mod { color: var(--accent2); }
+  .leg-gif { color: var(--warn); }
+}
+
+.tabla-resumen {
+  width: 100%; border-collapse: collapse;
+  td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  .val-right { text-align: right; font-family: var(--font-mono); font-weight: 600; }
+  .fila-total td { border-top: 2px solid var(--border); font-weight: 700; font-size: 0.95rem; color: var(--text); }
+  .fila-unitario td { font-weight: 800; font-size: 1rem; font-family: var(--font-head); }
+  .accent { color: var(--accent); }
+}
+
+.section-md  { border-left: 3px solid var(--accent)  !important; }
+.section-mod { border-left: 3px solid var(--accent2) !important; }
+.section-gif { border-left: 3px solid var(--warn)    !important; }

@@ -1,0 +1,135 @@
+<section class="seccion">
+  <div class="seccion-header">
+    <div class="tag">FORMATO 04</div>
+    <h2>Hoja de Costos de Producción</h2>
+    <p class="subtitle">Resumen consolidado — Orden: <strong>{{ orden.numeroOrden }}</strong></p>
+  </div>
+
+  <!-- Info empresa -->
+  <div class="card empresa-card">
+    <div class="empresa-grid">
+      <div class="empresa-field"><span>Cliente</span><strong>{{ orden.cliente || '—' }}</strong></div>
+      <div class="empresa-field"><span>Producto</span><strong>{{ orden.producto || '—' }}</strong></div>
+      <div class="empresa-field"><span>Cantidad</span><strong>{{ orden.cantidad }} unidades</strong></div>
+      <div class="empresa-field"><span>N° Orden</span><strong>{{ orden.numeroOrden }}</strong></div>
+      <div class="empresa-field"><span>Inicio</span><strong>{{ orden.fechaInicio || '—' }}</strong></div>
+      <div class="empresa-field"><span>Entrega</span><strong>{{ orden.fechaEntrega || '—' }}</strong></div>
+    </div>
+  </div>
+
+  <!-- Materiales directos -->
+  <div class="card">
+    <h3 class="card-title section-md">I. Materiales Directos</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Material</th><th>Unidad</th><th>Cantidad</th><th>Costo Unit.</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of orden.materiales">
+            <td>{{ m.descripcion || '—' }}</td>
+            <td>{{ m.unidad || '—' }}</td>
+            <td>{{ m.cantidad }}</td>
+            <td>{{ m.costoUnitario | currency:'MXN':'symbol':'1.2-2' }}</td>
+            <td class="total-cell">{{ m.total | currency:'MXN':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" class="total-label">Subtotal Materiales Directos</td>
+            <td class="total-value">{{ totalMD | currency:'MXN':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- MOD -->
+  <div class="card">
+    <h3 class="card-title section-mod">II. Mano de Obra Directa</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Trabajador</th><th>Puesto</th><th>Horas</th><th>Tarifa/hr</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of orden.trabajadores">
+            <td>{{ t.nombre || '—' }}</td>
+            <td>{{ t.puesto || '—' }}</td>
+            <td>{{ t.horasTrabajadas }}</td>
+            <td>{{ t.tarifaHora | currency:'MXN':'symbol':'1.2-2' }}</td>
+            <td class="total-cell">{{ t.total | currency:'MXN':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" class="total-label">Subtotal MOD</td>
+            <td class="total-value accent2">{{ horasReales }} hrs</td>
+            <td></td>
+            <td class="total-value">{{ totalMOD | currency:'MXN':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- GIF -->
+  <div class="card">
+    <h3 class="card-title section-gif">III. Gastos Indirectos de Fabricación (Aplicados)</h3>
+    <div class="gif-detalle">
+      <div class="gif-row">
+        <span>Tasa GIF Predeterminada</span>
+        <span class="val">{{ tasaGIF | currency:'MXN':'symbol':'1.4-4' }} / hr</span>
+      </div>
+      <div class="gif-row">
+        <span>× Horas MOD Reales</span>
+        <span class="val">{{ horasReales }} hrs</span>
+      </div>
+      <div class="gif-row total">
+        <span>= GIF Aplicado a la Orden</span>
+        <span class="val accent">{{ gifAplicado | currency:'MXN':'symbol':'1.2-2' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resumen final -->
+  <div class="card resumen-final">
+    <h3 class="card-title">Resumen de Costos</h3>
+
+    <div class="barra-costos">
+      <div class="barra-md" [style.width.%]="pctMD" title="Materiales Directos"></div>
+      <div class="barra-mod" [style.width.%]="pctMOD" title="MOD"></div>
+      <div class="barra-gif" [style.width.%]="pctGIF" title="GIF"></div>
+    </div>
+    <div class="leyenda">
+      <span class="leg-md">■ MD {{ pctMD | number:'1.1-1' }}%</span>
+      <span class="leg-mod">■ MOD {{ pctMOD | number:'1.1-1' }}%</span>
+      <span class="leg-gif">■ GIF {{ pctGIF | number:'1.1-1' }}%</span>
+    </div>
+
+    <table class="tabla-resumen">
+      <tbody>
+        <tr>
+          <td>I. Materiales Directos</td>
+          <td class="val-right">{{ totalMD | currency:'MXN':'symbol':'1.2-2' }}</td>
+        </tr>
+        <tr>
+          <td>II. Mano de Obra Directa</td>
+          <td class="val-right">{{ totalMOD | currency:'MXN':'symbol':'1.2-2' }}</td>
+        </tr>
+        <tr>
+          <td>III. GIF Aplicado</td>
+          <td class="val-right">{{ gifAplicado | currency:'MXN':'symbol':'1.2-2' }}</td>
+        </tr>
+        <tr class="fila-total">
+          <td>COSTO TOTAL DE PRODUCCIÓN</td>
+          <td class="val-right">{{ costoTotal | currency:'MXN':'symbol':'1.2-2' }}</td>
+        </tr>
+        <tr class="fila-unitario">
+          <td>COSTO UNITARIO (÷ {{ orden.cantidad }} unidades)</td>
+          <td class="val-right accent">{{ costoUnitario | currency:'MXN':'symbol':'1.4-4' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

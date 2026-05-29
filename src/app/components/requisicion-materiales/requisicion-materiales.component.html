@@ -1,0 +1,89 @@
+<section class="seccion">
+  <div class="seccion-header">
+    <div class="tag">FORMATO 01</div>
+    <h2>Requisición de Materiales</h2>
+    <p class="subtitle">Sistema de Costos por Órdenes Específicas</p>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Datos Generales de la Orden</h3>
+    <div class="grid-2">
+      <div class="field">
+        <label>N° de Orden</label>
+        <input [(ngModel)]="numeroOrden" type="text" placeholder="ORD-001" />
+      </div>
+      <div class="field">
+        <label>Cliente</label>
+        <input [(ngModel)]="cliente" type="text" placeholder="Nombre del cliente" />
+      </div>
+      <div class="field">
+        <label>Producto / Servicio</label>
+        <input [(ngModel)]="producto" type="text" placeholder="Descripción del producto" />
+      </div>
+      <div class="field">
+        <label>Cantidad a Producir</label>
+        <input [(ngModel)]="cantidad" type="number" min="1" placeholder="0" />
+      </div>
+      <div class="field">
+        <label>Fecha de Inicio</label>
+        <input [(ngModel)]="fechaInicio" type="date" />
+      </div>
+      <div class="field">
+        <label>Fecha de Entrega</label>
+        <input [(ngModel)]="fechaEntrega" type="date" />
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title-row">
+      <h3 class="card-title">Materiales Solicitados</h3>
+      <button class="btn-add" (click)="agregarMaterial()">+ Agregar</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Descripción del Material</th>
+            <th>Unidad</th>
+            <th>Cantidad</th>
+            <th>Costo Unitario</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of materiales; let i = index">
+            <td class="num">{{ i + 1 }}</td>
+            <td><input [(ngModel)]="m.descripcion" type="text" placeholder="Ej. Madera pino" /></td>
+            <td><input [(ngModel)]="m.unidad" type="text" placeholder="kg / pza / m²" style="width:80px" /></td>
+            <td><input [(ngModel)]="m.cantidad" type="number" min="0" (ngModelChange)="calcularTotal(m)" style="width:90px" /></td>
+            <td>
+              <div class="input-money">
+                <span>$</span>
+                <input [(ngModel)]="m.costoUnitario" type="number" min="0" step="0.01" (ngModelChange)="calcularTotal(m)" />
+              </div>
+            </td>
+            <td class="total-cell">{{ m.total | currency:'MXN':'symbol':'1.2-2' }}</td>
+            <td>
+              <button class="btn-del" (click)="eliminarMaterial(i)" [disabled]="materiales.length <= 3">✕</button>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" class="total-label">TOTAL MATERIALES DIRECTOS</td>
+            <td class="total-value">{{ totalMateriales | currency:'MXN':'symbol':'1.2-2' }}</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="acciones">
+    <button class="btn-primary" (click)="guardar()">Guardar Requisición →</button>
+  </div>
+</section>

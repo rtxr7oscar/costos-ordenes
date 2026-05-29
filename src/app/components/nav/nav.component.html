@@ -1,0 +1,16 @@
+<header class="nav">
+  <div class="nav-brand">
+    <span class="brand-tag">SYS</span>
+    <h1>Costos por Órdenes</h1>
+  </div>
+  <nav class="nav-links">
+    <button
+      *ngFor="let s of secciones"
+      class="nav-btn"
+      [class.active]="seccionActiva === s.id"
+      (click)="navegarA.emit(s.id)">
+      <span class="nav-icon">{{ s.icon }}</span>
+      {{ s.label }}
+    </button>
+  </nav>
+</header>

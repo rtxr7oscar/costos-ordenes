@@ -1,0 +1,65 @@
+<section class="seccion">
+  <div class="seccion-header">
+    <div class="tag">FORMATO 02</div>
+    <h2>Tarjeta de Tiempo de Trabajadores</h2>
+    <p class="subtitle">Mano de Obra Directa — Orden: <strong>{{ numeroOrden }}</strong></p>
+  </div>
+
+  <div class="card">
+    <div class="info-row">
+      <span>Período: <strong>{{ fechaInicio || '—' }}</strong> al <strong>{{ fechaEntrega || '—' }}</strong></span>
+    </div>
+
+    <div class="card-title-row">
+      <h3 class="card-title">Registro de Trabajadores</h3>
+      <button class="btn-add" (click)="agregarTrabajador()">+ Agregar</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre del Trabajador</th>
+            <th>Puesto</th>
+            <th>Horas Trabajadas</th>
+            <th>Tarifa / Hora</th>
+            <th>Costo Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of trabajadores; let i = index">
+            <td class="num">{{ i + 1 }}</td>
+            <td><input [(ngModel)]="t.nombre" type="text" placeholder="Nombre completo" /></td>
+            <td><input [(ngModel)]="t.puesto" type="text" placeholder="Ej. Operario" /></td>
+            <td><input [(ngModel)]="t.horasTrabajadas" type="number" min="0" (ngModelChange)="calcularTotal(t)" style="width:100px" /></td>
+            <td>
+              <div class="input-money">
+                <span>$</span>
+                <input [(ngModel)]="t.tarifaHora" type="number" min="0" step="0.01" (ngModelChange)="calcularTotal(t)" />
+              </div>
+            </td>
+            <td class="total-cell">{{ t.total | currency:'MXN':'symbol':'1.2-2' }}</td>
+            <td>
+              <button class="btn-del" (click)="eliminarTrabajador(i)" [disabled]="trabajadores.length <= 2">✕</button>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="total-label">TOTALES</td>
+            <td class="total-value accent2">{{ totalHoras }} hrs</td>
+            <td></td>
+            <td class="total-value">{{ totalMOD | currency:'MXN':'symbol':'1.2-2' }}</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="acciones">
+    <button class="btn-primary" (click)="guardar()">Guardar Tarjeta de Tiempo →</button>
+  </div>
+</section>

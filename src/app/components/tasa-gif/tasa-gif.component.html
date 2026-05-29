@@ -1,0 +1,66 @@
+<section class="seccion">
+  <div class="seccion-header">
+    <div class="tag">FORMATO 03</div>
+    <h2>Determinación de Tasa Predeterminada de GIF</h2>
+    <p class="subtitle">Base de Actividad: <strong>Horas de Mano de Obra Directa</strong></p>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Presupuesto de Gastos Indirectos de Fabricación</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Monto Presupuestado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of partidas">
+            <td><input [(ngModel)]="p.concepto" type="text" /></td>
+            <td>
+              <div class="input-money">
+                <span>$</span>
+                <input [(ngModel)]="p.monto" type="number" min="0" step="0.01" />
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="total-label">TOTAL GIF PRESUPUESTADO</td>
+            <td class="total-value">{{ totalPartidas | currency:'MXN':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <button class="btn-secondary" (click)="sincronizarTotal()">↑ Usar este total como base</button>
+  </div>
+
+  <div class="card gif-formula">
+    <h3 class="card-title">Cálculo de la Tasa</h3>
+    <div class="formula-grid">
+      <div class="formula-box">
+        <label>GIF Total Presupuestado ($)</label>
+        <div class="input-money large">
+          <span>$</span>
+          <input [(ngModel)]="gifPresupuestado" type="number" min="0" step="0.01" />
+        </div>
+      </div>
+      <div class="formula-div">÷</div>
+      <div class="formula-box">
+        <label>Horas MOD Presupuestadas</label>
+        <input [(ngModel)]="horasPresupuestadas" type="number" min="0" class="large-input" />
+      </div>
+      <div class="formula-eq">=</div>
+      <div class="formula-result">
+        <label>Tasa GIF por Hora</label>
+        <div class="result-value">{{ tasaGIF | currency:'MXN':'symbol':'1.4-4' }} / hr</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acciones">
+    <button class="btn-primary" (click)="guardar()">Guardar Tasa GIF →</button>
+  </div>
+</section>
